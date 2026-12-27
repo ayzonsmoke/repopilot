@@ -20,7 +20,7 @@ Use the [live app](https://ayzonsmoke.github.io/repopilot/), open the bundled `d
 
 Select **Workspace map** in the demo. Open **apps/api** to see a missing key, **apps/docs** for a TypeScript warning, or **packages/ui** for a passing package. The gauge and fix plan follow the selected package. The map, scan history, and CLI exit status cover the entire workspace. Export includes all scanned packages. **Copy plan** is scoped to the current one.
 
-![Workspace readiness with individual package checks](docs/map.png)
+[![Workspace readiness with individual package checks](docs/map.png)](https://ayzonsmoke.github.io/repopilot/)
 
 The browser includes declared packages by default. Uncheck **Include declared workspace packages** to read only the root. For the CLI, add `--workspace` explicitly.
 
