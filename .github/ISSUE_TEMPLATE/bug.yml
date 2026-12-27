@@ -1,0 +1,37 @@
+name: Report a problem
+description: Report a setup check that missed a problem, a false alarm, or an interface bug.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use a small synthetic example. Remove secret values, private paths, and identifying details from reports and screenshots.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did this happen?
+      options:
+        - Folder scan in the browser
+        - Command line
+        - Offline HTML report
+        - GitHub Actions
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: RepoPilot version, operating system and browser or Node.js version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal file layout and the command or buttons you used.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

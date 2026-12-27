@@ -1,0 +1,52 @@
+{
+  "name": "repopilot",
+  "version": "0.2.0",
+  "description": "Local project setup diagnostics and interactive preflight reports",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsx src/cli.ts check",
+    "build": "tsc --noEmit && vite build && esbuild src/cli.ts --bundle --platform=node --format=cjs --outfile=dist/repopilot.cjs",
+    "test": "vitest run",
+    "start": "vite preview --host 0.0.0.0 --port 3000 --strictPort",
+    "test:browser": "node scripts/browser.mjs",
+    "postbuild": "node scripts/notices.mjs"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@renovatebot/pep440": "^4.2.4",
+    "commander": "^14.0.3",
+    "ignore": "^7.0.18",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "semver": "^7.8.6",
+    "simple-icons": "^14.15.0",
+    "smol-toml": "^1.9.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/semver": "^7.8.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": "^22.13.0 || ^24"
+  },
+  "bin": {
+    "repopilot": "dist/repopilot.cjs"
+  }
+}
