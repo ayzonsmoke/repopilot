@@ -16,7 +16,7 @@
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.0",
-    "@renovatebot/pep440": "^4.2.4",
+    "@renovatebot/pep440": "^6.0.1",
     "commander": "^14.0.3",
     "ignore": "^7.0.18",
     "lucide-react": "^1.96.0",
