@@ -1,12 +1,14 @@
 # RepoPilot
 
+[**Open the live dashboard**](https://ayzonsmoke.github.io/repopilot/) · https://ayzonsmoke.github.io/repopilot/
+
 **Find out why a checkout won't start.** RepoPilot reads project setup files, checks your machine when you use the CLI, and turns each problem into a specific next step. It runs locally and never executes scripts from the project being scanned.
 
-![RepoPilot demo with a mountain panorama, local setup checks, and an interactive readiness gauge](docs/overview.png)
+[![RepoPilot demo with a mountain panorama, local setup checks, and an interactive readiness gauge](docs/overview.png)](https://ayzonsmoke.github.io/repopilot/)
 
 ## Try it
 
-Download the **RepoPilot ZIP** from the repository’s Releases section and extract it, or [build from source](#build-from-source). Open **dist/index.html** in a modern browser. Select **Open project → Choose folder**. The starting workspace, `orbit-web`, is a synthetic example with a missing Docker CLI, two blank environment keys, and a busy port. **Run scan** on the example repeats that simulation.
+Use the [live app](https://ayzonsmoke.github.io/repopilot/), open the bundled `docs/index.html` offline, or [build from source](#build-from-source) for the CLI. Open **dist/index.html** in a modern browser. Select **Open project → Choose folder**. The starting workspace, `orbit-web`, is a synthetic example with a missing Docker CLI, two blank environment keys, and a busy port. **Run scan** on the example repeats that simulation.
 
 - Open a row to see which file led to the finding. Copy missing keys as blank assignments.
 - Filter by status or search the check text. **Ctrl/⌘ K** opens the command menu.
@@ -89,6 +91,10 @@ npm start
 Visit http://localhost:3000. For hot reload use `npm run dev`. Browser tests use a built bundle and installed Chrome. Run `npm run test:browser` or set `CHROME_PATH` to a Chromium executable. The suite exercises folder input, report export, filters, keyboard navigation, scan history, 12 viewport widths, and an automated axe check on the overview.
 
 The [GitHub Actions workflow](.github/workflows/check.yml) builds and tests on Node 22 and 24, runs a strict self-check, and packages the dashboard, CLI and self-check report on Node 24. It can be adapted to check another trusted checkout by changing the scan directory. Never upload reports from sensitive projects without review.
+
+## GitHub Pages
+
+Run `npm run pages` to refresh the standalone dashboard in `docs/index.html`. Serve the `docs` directory from `main`. The dashboard bundles its assets and uses a relative base.
 
 ## Release packaging
 

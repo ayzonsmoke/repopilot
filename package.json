@@ -9,7 +9,8 @@
     "test": "vitest run",
     "start": "vite preview --host 0.0.0.0 --port 3000 --strictPort",
     "test:browser": "node scripts/browser.mjs",
-    "postbuild": "node scripts/notices.mjs"
+    "postbuild": "node scripts/notices.mjs",
+    "pages": "npm run build && node -e \"require('fs').copyFileSync('dist/index.html','docs/index.html')\""
   },
   "keywords": [],
   "type": "module",
