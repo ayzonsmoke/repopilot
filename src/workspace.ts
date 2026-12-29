@@ -92,6 +92,19 @@ export function workspace(
     report.members!.push(child)
   }
   verifyNpmLock(report, files, members)
+  const blocked = report.members?.some((member) =>
+    member.checks.some(
+      (c) => (c.id === 'manifest' || c.id === 'manager') && c.status === 'Failed',
+    ),
+  )
+  if (blocked) {
+    for (const check of report.checks) {
+      if ((check.id === 'deps' || check.id === 'lock') && check.command) {
+        delete check.command
+        check.fix = 'Resolve workspace manifest and package manager errors before installing dependencies.'
+      }
+    }
+  }
   return report
 }
 

@@ -145,3 +145,26 @@ test('distinguishes malformed, older and oversized lockfiles', () => {
     expect(report.checks.find((c) => c.id === 'lock')?.status).toBe(status)
   }
 })
+
+test('accepts a leading BOM in settings without accepting malformed JSON', () => {
+  const checks = (text: string) =>
+    scan('x', { 'package.json': '{}', '.repopilot.json': text }).checks
+  const valid = '{"optionalEnv":[]}'
+  expect(checks('\uFEFF' + valid)).toEqual(checks(valid))
+  expect(checks('\uFEFF{')).toContainEqual(expect.objectContaining({ id: 'config', status: 'Failed' }))
+})
+
+test('withholds root install commands for invalid members and manager conflicts', () => {
+  const lock = '{"lockfileVersion":3,"packages":{"":{},"apps/api":{}}}'
+  const commands = (member: string, locked: boolean) => {
+    const files: Files = { 'package.json': manifest['package.json'] }
+    if (locked) files['package-lock.json'] = lock
+    const report = workspace('root', files, new Map([['apps/api', { 'package.json': member }]]))
+    return report.checks.filter((c) => ['lock', 'deps'].includes(c.id)).map((c) => c.command)
+  }
+  for (const locked of [true, false]) {
+    for (const member of ['{', '{"packageManager":"pnpm@9.0.0"}'])
+      expect(commands(member, locked)).toEqual([undefined, undefined])
+    expect(commands('{}', locked)).toContain(locked ? 'npm ci' : 'npm install')
+  }
+})

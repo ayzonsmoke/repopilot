@@ -267,7 +267,7 @@ export function scan(
   let optional: string[] = []
   if (has('.repopilot.json')) {
     try {
-      const config = JSON.parse(f['.repopilot.json'])
+      const config = JSON.parse(f['.repopilot.json'].replace(/^\uFEFF/, ''))
       if (!object(config) || Object.keys(config).some((k) => k !== 'optionalEnv')) throw Error()
       const list = config.optionalEnv === undefined ? [] : config.optionalEnv
       const declared = new Set(keys)
